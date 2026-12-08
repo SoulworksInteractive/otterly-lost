@@ -1,111 +1,116 @@
 document.addEventListener('DOMContentLoaded', () => {
   const lightbox = document.getElementById('lightbox');
-  const lightboxImg = lightbox.querySelector('.lightbox-image');
-  const closeBtn = lightbox.querySelector('.lightbox-close');
-  const prevBtn = lightbox.querySelector('.prev');
-  const nextBtn = lightbox.querySelector('.next');
-  const downloadBtn = lightbox.querySelector('.lightbox-download');
   const galleryItems = document.querySelectorAll('.gallery-item, .gallery-item-company');
-  let currentIndex = 0;
-  const FADE_MS = 180;
+  let openLightbox = () => {};
 
-  // Open lightbox
-  function setImage(index) {
-    const imgSrc = galleryItems[index].href;
-    const imgAlt = galleryItems[index].querySelector('img').alt;
+  if (lightbox) {
+    const lightboxImg = lightbox.querySelector('.lightbox-image');
+    const closeBtn = lightbox.querySelector('.lightbox-close');
+    const prevBtn = lightbox.querySelector('.prev');
+    const nextBtn = lightbox.querySelector('.next');
+    const downloadBtn = lightbox.querySelector('.lightbox-download');
+    let currentIndex = 0;
+    const FADE_MS = 180;
 
-    const applySrc = () => {
-      lightboxImg.src = imgSrc;
-      lightboxImg.alt = imgAlt;
-      if (downloadBtn) {
-        downloadBtn.href = imgSrc;
-        downloadBtn.setAttribute('download', '');
+    // Open lightbox
+    function setImage(index) {
+      const imgSrc = galleryItems[index].href;
+      const imgAlt = galleryItems[index].querySelector('img').alt;
+
+      const applySrc = () => {
+        lightboxImg.src = imgSrc;
+        lightboxImg.alt = imgAlt;
+        if (downloadBtn) {
+          downloadBtn.href = imgSrc;
+          downloadBtn.setAttribute('download', '');
+        }
+      };
+
+      // Ensure previous load handlers do not stack
+      lightboxImg.onload = () => {
+        requestAnimationFrame(() => {
+          lightboxImg.style.opacity = '1';
+        });
+      };
+
+      // If already visible, do a short fade-out before swapping
+      if (lightbox.classList.contains('active')) {
+        lightboxImg.style.opacity = '0';
+        setTimeout(applySrc, Math.min(FADE_MS, 120));
+      } else {
+        // First open: start from 0 and fade in when loaded
+        lightboxImg.style.opacity = '0';
+        applySrc();
       }
+    }
+
+    openLightbox = function (index) {
+      if (!galleryItems[index]) return;
+      currentIndex = index;
+      setImage(index);
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden'; // Prevent scrolling
     };
 
-    // Ensure previous load handlers do not stack
-    lightboxImg.onload = () => {
-      requestAnimationFrame(() => {
-        lightboxImg.style.opacity = '1';
+    // Close lightbox
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      lightboxImg.src = '';
+      lightboxImg.alt = '';
+      document.body.style.overflow = '';
+    }
+
+    // Navigate to previous image
+    function showPrev() {
+      currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+      openLightbox(currentIndex);
+    }
+
+    // Navigate to next image
+    function showNext() {
+      currentIndex = (currentIndex + 1) % galleryItems.length;
+      openLightbox(currentIndex);
+    }
+
+    // Event Listeners
+    galleryItems.forEach((item, index) => {
+      item.addEventListener('click', (e) => {
+        if (e.target.closest('.asset-download')) {
+          return;
+        }
+        e.preventDefault();
+        openLightbox(index);
       });
-    };
-
-    // If already visible, do a short fade-out before swapping
-    if (lightbox.classList.contains('active')) {
-      lightboxImg.style.opacity = '0';
-      setTimeout(applySrc, Math.min(FADE_MS, 120));
-    } else {
-      // First open: start from 0 and fade in when loaded
-      lightboxImg.style.opacity = '0';
-      applySrc();
-    }
-  }
-
-  function openLightbox(index) {
-    currentIndex = index;
-    setImage(index);
-    lightbox.classList.add('active');
-    document.body.style.overflow = 'hidden'; // Prevent scrolling
-  }
-
-  // Close lightbox
-  function closeLightbox() {
-    lightbox.classList.remove('active');
-    lightboxImg.src = '';
-    lightboxImg.alt = '';
-    document.body.style.overflow = '';
-  }
-
-  // Navigate to previous image
-  function showPrev() {
-    currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
-    openLightbox(currentIndex);
-  }
-
-  // Navigate to next image
-  function showNext() {
-    currentIndex = (currentIndex + 1) % galleryItems.length;
-    openLightbox(currentIndex);
-  }
-
-  // Event Listeners
-  galleryItems.forEach((item, index) => {
-    item.addEventListener('click', (e) => {
-      if (e.target.closest('.asset-download')) {
-        return;
-      }
-      e.preventDefault();
-      openLightbox(index);
     });
-  });
 
-  closeBtn.addEventListener('click', closeLightbox);
-  prevBtn.addEventListener('click', showPrev);
-  nextBtn.addEventListener('click', showNext);
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+    if (prevBtn) prevBtn.addEventListener('click', showPrev);
+    if (nextBtn) nextBtn.addEventListener('click', showNext);
 
-  // Close on background click
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) {
-      closeLightbox();
-    }
-  });
-
-  // Keyboard navigation
-  document.addEventListener('keydown', (e) => {
-    if (!lightbox.classList.contains('active')) return;
-
-    switch (e.key) {
-      case 'Escape':
+    // Close on background click
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
         closeLightbox();
-        break;
-      case 'ArrowLeft':
-        showPrev();
-        break;
-      case 'ArrowRight':
-        showNext();
-        break;
-    }
-  });
+      }
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
+
+      switch (e.key) {
+        case 'Escape':
+          closeLightbox();
+          break;
+        case 'ArrowLeft':
+          showPrev();
+          break;
+        case 'ArrowRight':
+          showNext();
+          break;
+      }
+    });
+  }
 
   // --------------------------------------
   // Add per-thumbnail download buttons (presskit assets)
@@ -120,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     dl.setAttribute('role', 'button');
     dl.setAttribute('tabindex', '0');
     dl.setAttribute('aria-label', 'Download image');
-    dl.innerHTML = '<i class="fa-solid fa-download"></i>';
+    dl.innerHTML = '<svg class="ui-icon" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg>';
 
     dl.addEventListener('click', (ev) => {
       // Prevent both lightbox open and default navigation
@@ -212,29 +217,31 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
-    const video = document.querySelector('.video-bg video');
-
-    // Scale slightly larger than 1 and move up
-    video.style.transform = `scale(1.5) translateY(-${scrollY * 0.03}px)`;
-  });
+  const bgVideo = document.querySelector('.video-bg video');
+  if (bgVideo) {
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      // Scale slightly larger than 1 and move up
+      bgVideo.style.transform = `scale(1.5) translateY(-${scrollY * 0.03}px)`;
+    });
+  }
 
   const goTopBtn = document.getElementById('goTopBtn');
+  if (goTopBtn) {
+    // Show button when scrolling down
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) { // show after 300px scroll
+        goTopBtn.style.display = 'flex';
+      } else {
+        goTopBtn.style.display = 'none';
+      }
+    });
 
-  // Show button when scrolling down
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 300) { // show after 300px scroll
-      goTopBtn.style.display = 'flex';
-    } else {
-      goTopBtn.style.display = 'none';
-    }
-  });
-
-  // Smooth scroll to top on click
-  goTopBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+    // Smooth scroll to top on click
+    goTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 
 
 });

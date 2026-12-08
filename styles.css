@@ -251,48 +251,14 @@ h1.headline {
 }
 
 /*------------------------------------------------------------
-  Intro / Trailer
+  UI Icons (Inline SVG)
 ------------------------------------------------------------*/
-.trailer {
-  overflow: hidden;
-}
-
-.trailer-wrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  padding-bottom: 56.25%;
-  /* 16:9 Aspect Ratio */
-}
-
-.trailer iframe {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100%;
-  height: 100%;
-  transform: translate(-50%, -50%);
+.ui-icon {
+  width: 1em;
+  height: 1em;
   display: block;
-}
-
-/*------------------------------------------------------------
-  Steam Widget
-------------------------------------------------------------*/
-
-.steam-widget-wrapper {
-  width: 100%;
-  max-width: 600px;
-  margin: auto;
-  overflow: hidden;
-  margin-top: clamp(-.5rem, 1vw, .5rem);
-  margin-bottom: clamp(.5rem, 1vw, 1rem);
-}
-
-.steam-widget {
-  width: 100%;
-  height: 190px;
-  border: none;
-  display: block;
+  fill: currentColor;
+  flex-shrink: 0;
 }
 
 /*------------------------------------------------------------
@@ -303,7 +269,7 @@ h1.headline {
   width: 100%;
   max-width: 600px;
   margin: 0 auto;
-  margin-top: -0.5rem;
+  margin-top: 0;
   margin-bottom: 1rem;
 }
 
@@ -324,6 +290,7 @@ h1.headline {
 }
 
 .link-btn,
+.link-btn-steam,
 .link-btn-discord,
 .link-btn-presskit {
   position: relative;
@@ -338,6 +305,12 @@ h1.headline {
   border-radius: 6px;
   width: 100%;
   font-size: clamp(.45rem, 2.75vw, 1rem);
+  transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.link-btn-steam {
+  background: #1b2838;
+  color: #e5f0f8;
 }
 
 .link-btn-discord {
@@ -352,6 +325,12 @@ h1.headline {
 
 .link-btn:hover {
   background: #136666;
+  transform: scale(1.05);
+}
+
+.link-btn-steam:hover {
+  background: #2a475e;
+  color: #ffffff;
   transform: scale(1.05);
 }
 
@@ -374,8 +353,8 @@ h1.headline {
   display: flex;
   flex-direction: column;
   gap: clamp(.5rem, 2vw, 2rem);
-  margin-top: 1.5rem;
-  margin-bottom: 5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 3rem;
 }
 
 .feature-card {
@@ -667,7 +646,8 @@ h1.headline {
   /* minimal fade */
 }
 
-.asset-download i {
+.asset-download i,
+.asset-download .ui-icon {
   font-size: 1.1rem;
 }
 
@@ -749,9 +729,8 @@ li {
   Gallery / Carousel
 ------------------------------------------------------------*/
 .gallery {
-  margin: auto;
-  margin-top: clamp(-2.5rem, 3.5vw, -5.5rem);
-  margin-bottom: clamp(1rem, 3.5vw, 3rem);
+  width: 100%;
+  margin: 0 auto clamp(1.25rem, 3vw, 2rem);
 }
 
 .gallery-container {
@@ -916,7 +895,8 @@ li {
   transform: translateY(-2px);
 }
 
-.lightbox-download i {
+.lightbox-download i,
+.lightbox-download .ui-icon {
   font-size: 1.1rem;
 }
 
@@ -931,7 +911,29 @@ li {
 .footer-container {
   background-color: #0a212548;
   margin: 0 auto;
-  padding: 1rem 2rem;
+  padding: 1.1rem 2rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.footer-links a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-links a:hover,
+.footer-links a:focus {
+  color: #ffffff;
 }
 
 /*------------------------------------------------------------
@@ -999,4 +1001,141 @@ video::-webkit-media-controls-overlay-enclosure {
 #goTopBtn:hover {
   background-color: #122936;
   transform: scale(1.1);
+}
+
+/*------------------------------------------------------------
+  Legal Pages (Privacy Policy, KVKK, EULA)
+------------------------------------------------------------*/
+.legal-page {
+  font-family: 'MainFont', system-ui, -apple-system, sans-serif;
+}
+
+.legal-wrapper {
+  width: 95%;
+  max-width: 900px;
+  margin: 1.5rem auto 3rem;
+  background: linear-gradient(to bottom, #103e46, #103e46d9);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.legal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  padding: 1rem 1.5rem;
+  background-color: #0a212566;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: 'NavFont', 'MainFont', system-ui, -apple-system, sans-serif;
+  font-size: 0.95rem;
+}
+
+.legal-nav a {
+  color: var(--color-header);
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+}
+
+.legal-nav a:hover,
+.legal-nav a:focus,
+.legal-nav a[aria-current="page"] {
+  color: var(--color-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.legal-content {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  line-height: 1.65;
+  font-size: 0.98rem;
+}
+
+.legal-content h1 {
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.legal-content h2 {
+  font-size: clamp(1.2rem, 2.3vw, 1.5rem);
+  line-height: 1.3;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.legal-content h3 {
+  font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+  line-height: 1.35;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.legal-content p {
+  margin-bottom: 0.9rem;
+}
+
+.legal-content ul,
+.legal-content ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.legal-content ol {
+  list-style-type: decimal;
+}
+
+.legal-content ul ul {
+  margin-top: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.legal-content li {
+  margin-bottom: 0.45rem;
+}
+
+.legal-content a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-word;
+}
+
+.legal-content a:hover,
+.legal-content a:focus {
+  color: #ffffff;
+}
+
+.legal-content .divider {
+  margin: 1.5rem 0;
+}
+
+.legal-meta {
+  background: rgba(10, 33, 37, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.legal-meta p {
+  margin-bottom: 0;
+}
+
+.legal-placeholder {
+  background: rgba(238, 225, 208, 0.16);
+  color: var(--color-header);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+@media (max-width: 600px) {
+  .legal-nav {
+    gap: 0.4rem 0.75rem;
+    padding: 0.85rem 1rem;
+  }
 }

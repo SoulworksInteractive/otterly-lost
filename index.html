@@ -6,13 +6,6 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Otterly Lost</title>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Font Awesome CDN -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    referrerpolicy="no-referrer">
   <!-- Custom CSS -->
   <link rel="stylesheet" href="styles.css">
 
@@ -47,8 +40,8 @@
 
     <!-- Main Content -->
     <div class="main-content">
-      <!-- Intro / Trailer -->
-      <section class="intro container" id="trailer">
+      <!-- Intro -->
+      <section class="intro container" id="intro">
         <div class="headline-wrapper">
           <!-- <h1 class="headline">EXPLORE, DIVE, GATHER, MEET, SOLVE, EXPRESS</h1> -->
           <div class="headline">
@@ -60,41 +53,97 @@
             <span>EXPRESS!</span>
           </div>
         </div>
-        <div class="trailer">
-          <div class="trailer-wrapper">
-            <iframe class="youtube-vid" width="100%" height="100%" 
-              src="https://www.youtube.com/embed/zuh52dLUbKA?si=Vjjl_8Iy15bOiUjv" title="Otterly Lost – Release Trailer" 
-              frameborder="0" 
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" 
-              allowfullscreen></iframe>
+      </section>
+
+      <!-- Gallery / Screenshot Strip -->
+      <section class="gallery" id="gallery">
+        <div class="gallery-container container">
+          <!-- Carousel -->
+          <div class="carousel">
+            <button class="carousel-nav prev" aria-label="Previous screenshot">
+              <svg class="ui-icon" viewBox="0 0 320 512" fill="currentColor" aria-hidden="true">
+                <path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/>
+              </svg>
+            </button>
+            <img src="assets/screenshots/OtterlyLost_01.png" alt="Otterly Lost"
+              class="carousel-image">
+            <button class="carousel-nav next" aria-label="Next screenshot">
+              <svg class="ui-icon" viewBox="0 0 320 512" fill="currentColor" aria-hidden="true">
+                <path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="gallery-grid">
+            <a href="assets/screenshots/OtterlyLost_01.png" class="gallery-item" data-index="0">
+              <img src="assets/screenshots/OtterlyLost_01.png" alt="OtterlyLost_01" class="gallery-image">
+            </a>
+            <a href="assets/screenshots/OtterlyLost_02.png" class="gallery-item" data-index="1">
+              <img src="assets/screenshots/OtterlyLost_02.png" alt="OtterlyLost_02" class="gallery-image">
+            </a>
+            <a href="assets/screenshots/OtterlyLost_03.png" class="gallery-item" data-index="2">
+              <img src="assets/screenshots/OtterlyLost_03.png" alt="OtterlyLost_03" class="gallery-image">
+            </a>
+            <a href="assets/screenshots/OtterlyLost_04.png" class="gallery-item" data-index="3">
+              <img src="assets/screenshots/OtterlyLost_04.png" alt="OtterlyLost_04" class="gallery-image">
+            </a>
+            <a href="assets/screenshots/OtterlyLost_05.png" class="gallery-item" data-index="4">
+              <img src="assets/screenshots/OtterlyLost_05.png" alt="OtterlyLost_05" class="gallery-image">
+            </a>
+            <a href="assets/screenshots/OtterlyLost_06.png" class="gallery-item" data-index="5">
+              <img src="assets/screenshots/OtterlyLost_06.png" alt="OtterlyLost_06" class="gallery-image">
+            </a>
+            <a href="assets/screenshots/OtterlyLost_07.png" class="gallery-item" data-index="6">
+              <img src="assets/screenshots/OtterlyLost_07.png" alt="OtterlyLost_07" class="gallery-image">
+            </a>
+            <a href="assets/screenshots/OtterlyLost_08.png" class="gallery-item" data-index="7">
+              <img src="assets/screenshots/OtterlyLost_08.png" alt="OtterlyLost_08" class="gallery-image">
+            </a>
+            <a href="assets/screenshots/OtterlyLost_09.png" class="gallery-item" data-index="8">
+              <img src="assets/screenshots/OtterlyLost_09.png" alt="OtterlyLost_09" class="gallery-image">
+            </a>
+            <a href="assets/screenshots/OtterlyLost_10.png" class="gallery-item" data-index="9">
+              <img src="assets/screenshots/OtterlyLost_10.png" alt="OtterlyLost_10" class="gallery-image">
+            </a>
+            <a href="assets/screenshots/OtterlyLost_11.png" class="gallery-item" data-index="10">
+              <img src="assets/screenshots/OtterlyLost_11.png" alt="OtterlyLost_11" class="gallery-image">
+            </a>
+            <a href="assets/screenshots/OtterlyLost_12.png" class="gallery-item" data-index="11">
+              <img src="assets/screenshots/OtterlyLost_12.png" alt="OtterlyLost_12" class="gallery-image">
+            </a>
+            <a href="assets/screenshots/OtterlyLost_13.png" class="gallery-item" data-index="12">
+              <img src="assets/screenshots/OtterlyLost_13.png" alt="OtterlyLost_13" class="gallery-image">
+            </a>
+            <a href="assets/screenshots/OtterlyLost_14.png" class="gallery-item" data-index="13">
+              <img src="assets/screenshots/OtterlyLost_14.png" alt="OtterlyLost_14" class="gallery-image">
+            </a>
+            <a href="assets/screenshots/OtterlyLost_15.png" class="gallery-item" data-index="14">
+              <img src="assets/screenshots/OtterlyLost_15.png" alt="OtterlyLost_15" class="gallery-image">
+            </a>
           </div>
         </div>
       </section>
 
       <!-- Features -->
       <section class="features container" id="about">
-        <div class="steam-widget-wrapper">
-          <iframe class="steam-widget"
-            src="https://store.steampowered.com/widget/3861710/?t=Play%20as%20Otto%2C%20a%20curious%20sea%20otter%20swept%20far%20from%20home.%20In%20this%20story-rich%20adventure%2C%20explore%20wild%20forests%2C%20dive%20underwater%2C%20glide%20over%20rocky%20canyons%2C%20and%20climb%20your%20way%20back.%20Meet%20friendly%20animals%2C%20complete%20heartfelt%20quests%2C%20and%20enjoy%20soft%20challenges%2C%20at%20your%20own%20pace!"
-            frameborder="0" width="646" height="190">
-          </iframe>
-        </div>
-
         <div class="linktree-container">
           <div class="links">
-            <a href="https://x.com/SoulworksInt" target="_blank" class="link-btn">
+            <a href="https://store.steampowered.com/app/3861710/Otterly_Lost/" target="_blank" rel="noopener noreferrer" class="link-btn-steam">
+              <img src="assets/socials/steam.svg" alt="" class="icon">Otterly Lost on Steam</a>
+            <a href="https://www.youtube.com/watch?v=zuh52dLUbKA" target="_blank" rel="noopener noreferrer" class="link-btn">
+              <img src="assets/socials/youtube.png" alt="" class="icon">Otterly Lost – Release Trailer</a>
+            <a href="https://x.com/SoulworksInt" target="_blank" rel="noopener noreferrer" class="link-btn">
               <img src="assets/socials/x.png" alt="" class="icon">X / Twitter</a>
-            <a href="https://bsky.app/profile/soulworksint.bsky.social" target="_blank" class="link-btn">
+            <a href="https://bsky.app/profile/soulworksint.bsky.social" target="_blank" rel="noopener noreferrer" class="link-btn">
               <img src="assets/socials/bluesky.png" alt="" class="icon">Bluesky</a>
-            <a href="https://www.tiktok.com/@otterlylostgame" target="_blank" class="link-btn">
+            <a href="https://www.tiktok.com/@otterlylostgame" target="_blank" rel="noopener noreferrer" class="link-btn">
               <img src="assets/socials/tiktok.png" alt="" class="icon">TikTok</a>
-            <a href="https://www.instagram.com/otterlylostgame/" target="_blank" class="link-btn">
+            <a href="https://www.instagram.com/otterlylostgame/" target="_blank" rel="noopener noreferrer" class="link-btn">
               <img src="assets/socials/instagram.png" alt="" class="icon">Instagram</a>
-            <a href="https://www.youtube.com/@soulworksinteractive" target="_blank" class="link-btn">
+            <a href="https://www.youtube.com/@soulworksinteractive" target="_blank" rel="noopener noreferrer" class="link-btn">
               <img src="assets/socials/youtube.png" alt="" class="icon">YouTube</a>
-            <a href="https://otterlylost.com/presskit.html" class="link-btn-presskit">
+            <a href="presskit.html" class="link-btn-presskit">
               <img src="assets/socials/press-kit.png" alt="" class="icon">Otterly Lost - Press Kit</a>
-            <a href="https://discord.gg/PkcwMmJ7G8" target="_blank" class="link-btn-discord">
+            <a href="https://discord.gg/PkcwMmJ7G8" target="_blank" rel="noopener noreferrer" class="link-btn-discord">
               <img src="assets/socials/discord.png" alt="" class="icon">Join our cozy community on Discord</a>
           </div>
         </div>
@@ -158,77 +207,24 @@
         </div>
 
       </section>
-      <!-- Gallery / Screenshot Strip -->
-      <section class="gallery" id="gallery">
-        <div class="gallery-container container">
-          <!-- Carousel -->
-          <div class="carousel">
-            <button class="carousel-nav prev"><i class="fa-solid fa-angle-left"></i></button>
-            <img src="assets/screenshots/OtterlyLost_01.png" alt="Otterly Lost"
-              class="carousel-image">
-            <button class="carousel-nav next"><i class="fa-solid fa-angle-right"></i></button>
-          </div>
-          <div class="gallery-grid">
-            <a href="assets/screenshots/OtterlyLost_01.png" class="gallery-item" data-index="0">
-              <img src="assets/screenshots/OtterlyLost_01.png"alt="OtterlyLost_01" class="gallery-image">
-            </a>
-            <a href="assets/screenshots/OtterlyLost_02.png" class="gallery-item" data-index="1">
-              <img src="assets/screenshots/OtterlyLost_02.png" alt="OtterlyLost_02" class="gallery-image">
-            </a>
-            <a href="assets/screenshots/OtterlyLost_03.png" class="gallery-item" data-index="2">
-              <img src="assets/screenshots/OtterlyLost_03.png" alt="OtterlyLost_03" class="gallery-image">
-            </a>
-            <a href="assets/screenshots/OtterlyLost_04.png" class="gallery-item" data-index="3">
-              <img src="assets/screenshots/OtterlyLost_04.png" alt="OtterlyLost_04" class="gallery-image">
-            </a>
-            <a href="assets/screenshots/OtterlyLost_05.png" class="gallery-item" data-index="4">
-              <img src="assets/screenshots/OtterlyLost_05.png" alt="OtterlyLost_05" class="gallery-image">
-            </a>
-            <a href="assets/screenshots/OtterlyLost_06.png" class="gallery-item" data-index="5">
-              <img src="assets/screenshots/OtterlyLost_06.png" alt="OtterlyLost_06" class="gallery-image">
-            </a>
-            <a href="assets/screenshots/OtterlyLost_07.png" class="gallery-item" data-index="6">
-              <img src="assets/screenshots/OtterlyLost_07.png" alt="OtterlyLost_07" class="gallery-image">
-            </a>
-            <a href="assets/screenshots/OtterlyLost_08.png" class="gallery-item" data-index="7">
-              <img src="assets/screenshots/OtterlyLost_08.png" alt="OtterlyLost_08" class="gallery-image">
-            </a>
-            <a href="assets/screenshots/OtterlyLost_09.png" class="gallery-item" data-index="8">
-              <img src="assets/screenshots/OtterlyLost_09.png" alt="OtterlyLost_09" class="gallery-image">
-            </a>
-            <a href="assets/screenshots/OtterlyLost_10.png" class="gallery-item" data-index="9">
-              <img src="assets/screenshots/OtterlyLost_10.png" alt="OtterlyLost_10" class="gallery-image">
-            </a>
-            <a href="assets/screenshots/OtterlyLost_11.png" class="gallery-item" data-index="10">
-              <img src="assets/screenshots/OtterlyLost_11.png" alt="OtterlyLost_11" class="gallery-image">
-            </a>
-            <a href="assets/screenshots/OtterlyLost_12.png" class="gallery-item" data-index="11">
-              <img src="assets/screenshots/OtterlyLost_12.png" alt="OtterlyLost_12" class="gallery-image">
-            </a>
-            <a href="assets/screenshots/OtterlyLost_13.png" class="gallery-item" data-index="12">
-              <img src="assets/screenshots/OtterlyLost_13.png" alt="OtterlyLost_13" class="gallery-image">
-            </a>
-            <a href="assets/screenshots/OtterlyLost_14.png" class="gallery-item" data-index="13">
-              <img src="assets/screenshots/OtterlyLost_14.png" alt="OtterlyLost_14" class="gallery-image">
-            </a>
-            <a href="assets/screenshots/OtterlyLost_15.png" class="gallery-item" data-index="13">
-              <img src="assets/screenshots/OtterlyLost_15.png" alt="OtterlyLost_15" class="gallery-image">
-            </a>
-          </div>
-        </div>
-      </section>
 
       <!-- Lightbox -->
       <div class="lightbox" id="lightbox">
-        <button class="lightbox-close">&times;</button>
-        <button class="lightbox-nav prev">
-          <i class="fa-solid fa-angle-left"></i>
+        <button class="lightbox-close" aria-label="Close lightbox">&times;</button>
+        <button class="lightbox-nav prev" aria-label="Previous image">
+          <svg class="ui-icon" viewBox="0 0 320 512" fill="currentColor" aria-hidden="true">
+            <path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/>
+          </svg>
         </button>
-        <button class="lightbox-nav next">
-          <i class="fa-solid fa-angle-right"></i>
+        <button class="lightbox-nav next" aria-label="Next image">
+          <svg class="ui-icon" viewBox="0 0 320 512" fill="currentColor" aria-hidden="true">
+            <path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/>
+          </svg>
         </button>
         <a class="lightbox-download" href="#" download aria-label="Download image">
-          <i class="fa-solid fa-download"></i>
+          <svg class="ui-icon" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">
+            <path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/>
+          </svg>
         </a>
         <div class="lightbox-content">
           <img src="" alt="" class="lightbox-image">
@@ -238,6 +234,12 @@
       <!-- Footer -->
       <footer class="site-footer">
         <div class="footer-container">
+          <nav class="footer-links" aria-label="Legal and site links">
+            <a href="presskit.html">Press Kit</a>
+            <a href="privacy/">Privacy Policy</a>
+            <a href="kvkk/">KVKK</a>
+            <a href="eula/">EULA</a>
+          </nav>
           <small>&copy; 2026 Soulworks Interactive</small>
         </div>
       </footer>
